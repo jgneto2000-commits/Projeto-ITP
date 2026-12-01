@@ -1,6 +1,6 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include <cstdlib>
-#include "../doctest.h"
+#include "doctest.h"
 #include "terreno.h"  // veja que esse arquivo não existe ainda, você precisará criá-lo para definir a classe Terreno.
 #include <cstdio>
 #include <fstream>
@@ -18,6 +18,7 @@ TEST_CASE("Testa a geração aleatória de altitudes") {
   Terreno terreno(2);
   CHECK(terreno.obterLargura() == 5);
   CHECK(terreno.obterProfundidade() == 5);
+  terreno.gerarDiamondSquare(2, 0.5, 10.0);
 }
 
 // Você precisará criar testes adicionais para cobrir os métodos privados da classe.
@@ -34,6 +35,7 @@ int main(int argc, char** argv) {
   std::srand(100);
 
   doctest::Context context;
+  context.applyCommandLine(argc, argv);
   return context.run(); 
 }
 
