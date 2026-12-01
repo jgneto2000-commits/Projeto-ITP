@@ -1,6 +1,6 @@
-#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
+#define DOCTEST_CONFIG_IMPLEMENT
 #include <cstdlib>
-#include "doctest.h"
+#include "../doctest.h"
 #include "terreno.h"  // veja que esse arquivo não existe ainda, você precisará criá-lo para definir a classe Terreno.
 #include <cstdio>
 #include <fstream>
@@ -64,14 +64,16 @@ TEST_CASE("2. Salvar mapa 5x5 em arquivo e verificar dados gravados") {
 
     int profundidade = 0;
     int largura = 0;
-    REQUIRE(arquivo >> profundidade >> largura);
+    bool leuDimensoes = static_cast<bool>(arquivo >> profundidade >> largura);
+    REQUIRE(leuDimensoes);
     CHECK(profundidade == 5);
     CHECK(largura == 5);
 
     for (int r = 0; r < 5; ++r) {
         for (int c = 0; c < 5; ++c) {
             double valor = -1.0;
-            REQUIRE(arquivo >> valor);
+            bool leuValor = static_cast<bool>(arquivo >> valor);
+            REQUIRE(leuValor);
             CHECK(valor == doctest::Approx(0.0));
         }
     }
