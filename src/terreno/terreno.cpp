@@ -192,10 +192,12 @@ void Terreno::gerarDiamondSquare(int n, double rugosidade, double deslocamentoIn
         alocar(dim, 0.0);
     }
 
-    definirAltitude(0, 0, deslocamentoAleatorio(deslocamentoInicial));
-    definirAltitude(0, largura - 1, deslocamentoAleatorio(deslocamentoInicial));
-    definirAltitude(profundidade - 1, 0, deslocamentoAleatorio(deslocamentoInicial));
-    definirAltitude(profundidade - 1, largura - 1, deslocamentoAleatorio(deslocamentoInicial));
+    if (deslocamentoInicial > 0.0) {
+        definirAltitude(0, 0, deslocamentoAleatorio(deslocamentoInicial));
+        definirAltitude(0, largura - 1, deslocamentoAleatorio(deslocamentoInicial));
+        definirAltitude(profundidade - 1, 0, deslocamentoAleatorio(deslocamentoInicial));
+        definirAltitude(profundidade - 1, largura - 1, deslocamentoAleatorio(deslocamentoInicial));
+    }
 
     int tamanhoPasso = largura - 1;
     double deslocamentoMax = deslocamentoInicial;
