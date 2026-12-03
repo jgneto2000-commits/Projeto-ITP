@@ -59,40 +59,6 @@ Terreno::Terreno(int n) : largura(0), profundidade(0), altitudes(nullptr) {
     alocar(dim, 0.0);
 }
 
-Terreno::Terreno(const Terreno& outro) : largura(0), profundidade(0), altitudes(nullptr) {
-    if (outro.altitudes != nullptr && outro.largura > 0 && outro.profundidade > 0) {
-        largura = outro.largura;
-        profundidade = outro.profundidade;
-
-        altitudes = new double*[profundidade];
-        for (int r = 0; r < profundidade; r++) {
-            altitudes[r] = new double[largura];
-            for (int c = 0; c < largura; c++) {
-                altitudes[r][c] = outro.altitudes[r][c];
-            }
-        }
-    }
-}
-
-Terreno& Terreno::operator=(const Terreno& outro) {
-    if (this != &outro) {
-        liberar();
-        if (outro.altitudes != nullptr && outro.largura > 0 && outro.profundidade > 0) {
-            largura = outro.largura;
-            profundidade = outro.profundidade;
-
-            altitudes = new double*[profundidade];
-            for (int r = 0; r < profundidade; r++) {
-                altitudes[r] = new double[largura];
-                for (int c = 0; c < largura; c++) {
-                    altitudes[r][c] = outro.altitudes[r][c];
-                }
-            }
-        }
-    }
-    return *this;
-}
-
 Terreno::~Terreno() {
     liberar();
 }

@@ -18,8 +18,6 @@ private:
 public:
     Terreno(); //Construtor padrão
     explicit Terreno(int n); //Construtor que cria um terreno quadrado de dimensão 2^n + 1
-    Terreno(const Terreno& outro); //Construtor de cópia
-    Terreno& operator=(const Terreno& outro); //Operador de atribuição
     ~Terreno(); //Destrutor que libera a memória alocada para a matriz de altitudes
 
     int obterLargura() const; //Retorna a largura (quantidade de colunas) do terreno
