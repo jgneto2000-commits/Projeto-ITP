@@ -1,6 +1,5 @@
 #include "terreno.h"
 
-#include <cmath>
 #include <cstdlib>
 #include <fstream>
 #include <string>
