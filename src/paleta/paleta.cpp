@@ -26,19 +26,29 @@ Paleta::Paleta(const string& nomeArquivo) {
         string linha;
         while (getline(arquivo, linha)) { 
             if (!linha.empty() && linha[0] == '#') {
+                if (!linha.empty() && linha.back() == '\r') {
+                    linha.pop_back();
+                }
+                if (linha.length() >= 7) {
+                    int r = stoi(linha.substr(1, 2), nullptr, 16);
+                    int g = stoi(linha.substr(3, 2), nullptr, 16);
+                    int b = stoi(linha.substr(5, 2), nullptr, 16);
+
+                        adicionarCor(Cor{r, g, b});
+                    }
+                }
                 if (linha.length() >= 7) {
                     int r = stoi(linha.substr(1, 2), nullptr, 16);
                     int g = stoi(linha.substr(3, 2), nullptr, 16);
                     int b = stoi(linha.substr(5, 2), nullptr, 16);
 
                     adicionarCor(Cor{r, g, b});
-                }
             }
         }
-        arquivo.close();
     }
-    
+        arquivo.close();
 }
+
 
 Paleta::~Paleta() {
     delete[] cores;
