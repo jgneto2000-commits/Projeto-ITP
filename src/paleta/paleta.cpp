@@ -69,7 +69,7 @@ void Paleta::adicionarCor(const Cor& cor) {
     };
     quantidade++;
 }   
-Cor Paleta::obterCor(int indice) {
+Cor Paleta::obterCor(int indice) const {
     if (indice < 0 || indice >= quantidade) {
         return {0, 0, 0}; 
     }

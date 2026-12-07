@@ -22,7 +22,7 @@ public:
   int obterTamanho() const; // Retorna o tamanho da paleta
   int obterQuantidade() const; // Retorna a quantidade de cores na paleta
   void adicionarCor(const Cor& cor); // Adiciona uma cor à paleta
-  Cor obterCor(int indice); // Retorna a cor na posição especificada
+  Cor obterCor(int indice) const; // Retorna a cor na posição especificada
 
 };
 
