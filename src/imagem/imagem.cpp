@@ -119,3 +119,35 @@ bool Imagem::salvarPPM(const string& nomeArquivo) const {
     arquivo.close();
     return true;
 }
+
+Imagem::Imagem(const Imagem& outra)
+    : largura(outra.largura), altura(outra.altura), pixels(nullptr) {
+    if (largura > 0 && altura > 0 && outra.pixels != nullptr) {
+        pixels = new Pixel[largura * altura];
+        for (int i = 0; i < largura * altura; ++i) {
+            pixels[i] = outra.pixels[i];
+        }
+    } else {
+        largura = 0;
+        altura = 0;
+    }
+}
+
+Imagem& Imagem::operator=(const Imagem& outra) {
+    if (this != &outra) {
+        delete[] pixels;
+        pixels = nullptr;
+        largura = 0;
+        altura = 0;
+
+        if (outra.largura > 0 && outra.altura > 0 && outra.pixels != nullptr) {
+            largura = outra.largura;
+            altura = outra.altura;
+            pixels = new Pixel[largura * altura];
+            for (int i = 0; i < largura * altura; ++i) {
+                pixels[i] = outra.pixels[i];
+            }
+        }
+    }
+    return *this;
+}

@@ -56,9 +56,9 @@ Imagem gerarImagemMapa(const Terreno& terreno, const Paleta& paleta, bool aplica
             if (aplicarSombreamento && r > 0 && c > 0) {
                 double altNoroeste = terreno.obterAltitude(r - 1, c - 1);
                 if (altAtual < altNoroeste) {
-                    pixel.r = limitarCanalRGB(corBase.r * fatorSombra);
-                    pixel.g = limitarCanalRGB(corBase.g * fatorSombra);
-                    pixel.b = limitarCanalRGB(corBase.b * fatorSombra);
+                    pixel.r = limitarCanalRGB(static_cast<int>(round(corBase.r * fatorSombra)));
+                    pixel.g = limitarCanalRGB(static_cast<int>(round(corBase.g * fatorSombra)));
+                    pixel.b = limitarCanalRGB(static_cast<int>(round(corBase.b * fatorSombra)));
                 }
             }
 

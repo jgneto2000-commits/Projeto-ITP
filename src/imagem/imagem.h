@@ -20,4 +20,6 @@ class Imagem {
   int obterAltura() const; // Retorna a altura da imagem
   bool lerPPM(const std::string& nomeArquivo); // Lê uma imagem no formato PPM a partir do arquivo especificado
   bool salvarPPM(const std::string& nomeArquivo) const; // Salva a imagem no formato PPM no arquivo especificado
+  Imagem(const Imagem& outra);
+  Imagem& operator=(const Imagem& outra);
 };
