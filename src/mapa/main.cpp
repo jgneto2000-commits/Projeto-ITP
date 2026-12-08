@@ -27,7 +27,7 @@ int main() {
     cout << "Valor de N (mapa de tamanho 2^N + 1): ";
     cin >> n;
 
-    cout << "Nome do arquivo PPM de saída: ";
+    cout << "Nome do arquivo PPM de saida: ";
     cin >> arquivoSaida;
 
     if (n < 0) {
